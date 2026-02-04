@@ -1,0 +1,6 @@
+pandas
+scikit-learn
+datasets
+
+# to install the packages, run:
+# pip install -r requirements.txt --break-system-packages

@@ -1,0 +1,109 @@
+{
+  "title": "Medical Question Answering System using Multilayer Perceptron and Backpropagation Algorithm",
+
+  "introduction": {
+    "description": "This project demonstrates how Artificial Neural Networks can be applied in healthcare to classify medical questions into YES, NO, or MAYBE categories using a Multilayer Perceptron trained with the Backpropagation algorithm."
+  },
+
+  "aim": "To design and implement a Multilayer Perceptron neural network using Backpropagation to classify medical questions into appropriate decision categories.",
+
+  "objectives": [
+    "Load a real-life medical dataset from Hugging Face (PubMedQA)",
+    "Preprocess and store the dataset locally in CSV format",
+    "Convert text data into numerical vectors using TF-IDF",
+    "Train an MLP model using Backpropagation",
+    "Evaluate model accuracy",
+    "Predict outcomes for new medical queries"
+  ],
+
+  "dataset": {
+    "name": "PubMedQA (pqa_labeled)",
+    "source": "Hugging Face",
+    "fields": {
+      "question": "Medical question used as input feature",
+      "final_decision": "Target label with values YES, NO, or MAYBE",
+      "context": "Supporting medical context",
+      "long_answer": "Detailed explanation"
+    },
+    "stored_as": "medical_dataset.csv"
+  },
+
+  "system_architecture": [
+    "Input: Medical Question",
+    "TF-IDF Vectorizer converts text into numeric features",
+    "Hidden Layer 1 with 128 neurons using ReLU activation",
+    "Hidden Layer 2 with 64 neurons using ReLU activation",
+    "Output Layer with 3 classes: YES, NO, MAYBE",
+    "Prediction is generated"
+  ],
+
+  "methodology": {
+    "step_1": "Load dataset from Hugging Face using datasets library",
+    "step_2": "Preprocess data by selecting question and final_decision columns and removing missing values",
+    "step_3": "Save processed dataset into a CSV file",
+    "step_4": "Convert text into vectors using TF-IDF Vectorizer",
+    "step_5": "Split dataset into training and testing sets",
+    "step_6": "Train MLP model using Backpropagation (Adam optimizer)",
+    "step_7": "Evaluate accuracy using test data",
+    "step_8": "Predict results for new medical questions"
+  },
+
+  "algorithm_steps": [
+    "Initialize weights and biases randomly",
+    "Perform forward propagation through the neural network",
+    "Compute predicted output",
+    "Calculate loss between predicted and actual output",
+    "Apply backpropagation to compute gradients",
+    "Update weights and biases",
+    "Repeat until convergence"
+  ],
+
+  "implementation_tools": [
+    "datasets (Hugging Face)",
+    "pandas",
+    "TfidfVectorizer from scikit-learn",
+    "MLPClassifier from scikit-learn",
+    "train_test_split",
+    "accuracy_score"
+  ],
+
+  "sample_input_output": {
+    "input": "A patient reports chronic chest pain, blood in sputum, and unexplained weight loss.",
+    "output": "Predicted Diagnosis: YES"
+  },
+
+  "results": "The trained model achieved good accuracy and successfully classified medical questions into YES, NO, and MAYBE categories.",
+
+  "advantages": [
+    "Handles nonlinear classification problems",
+    "Uses real-world medical dataset",
+    "Automates preliminary medical decision support",
+    "Reduces manual analysis time",
+    "Scalable for large datasets"
+  ],
+
+  "applications": [
+    "Clinical Decision Support Systems",
+    "Hospital Triage Systems",
+    "Medical Chatbots",
+    "AI-based Diagnosis Tools",
+    "Healthcare Analytics"
+  ],
+
+  "limitations": [
+    "Model depends on dataset quality",
+    "Does not replace doctors",
+    "Predictions may be uncertain for rare cases",
+    "Requires preprocessing for large datasets"
+  ],
+
+  "conclusion": "This project demonstrates the successful use of a Multilayer Perceptron with Backpropagation algorithm for medical question classification using the PubMedQA dataset. The system can assist healthcare professionals in preliminary diagnosis and decision making.",
+
+  "future_enhancements": [
+    "Use word embeddings such as Word2Vec or BERT",
+    "Add confusion matrix and performance graphs",
+    "Deploy as a web application",
+    "Improve accuracy using deeper neural networks",
+    "Integrate with hospital systems"
+  ]
+}
