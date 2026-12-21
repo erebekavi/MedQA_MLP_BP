@@ -222,22 +222,47 @@ pip install -r requirements.txt
 Run the training pipeline:
 
 ```bash
-python src/train.py
+python main.py
 ```
 
-For making predictions:
+Train and classify a new question:
 
 ```bash
-python src/predict.py
+python main.py --question "Can tailored interventions increase mammography use among HMO women?"
 ```
 
-If the implementation is provided as a Jupyter Notebook, open:
+The existing `medical_dataset.csv` is used by default. To refresh it from Hugging Face:
 
-```text
-notebooks/medical_question_answering.ipynb
+```bash
+python main.py --download
 ```
 
-and execute the cells sequentially.
+When downloaded from Hugging Face, the model uses both the PubMedQA question and
+supporting context. The older two-column CSV can still be used, but it will show
+a warning and train on questions only.
+
+The trained TF-IDF vectorizer and MLP are saved to `models/medical_qa_pipeline.joblib`.
+
+## Web interface
+
+After training the model, start the local interface and prediction API:
+
+```bash
+python web/server.py
+```
+
+Open <http://127.0.0.1:8000> in a browser. The web form sends questions to the
+saved pipeline; it does not make medical diagnoses and should not receive
+personal health information.
+
+## GitHub Pages
+
+The repository includes a workflow at `.github/workflows/pages.yml` that
+publishes the static `web/` folder on every push to `main` or `master`. In the
+repository settings, open **Pages**, select **GitHub Actions** as the source,
+and push the repository. The hosted page can display the interface, but the
+Python prediction API cannot run on GitHub Pages; use the local server above
+for live model predictions.
 
 ## Results
 

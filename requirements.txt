@@ -1,6 +1,7 @@
 pandas
 scikit-learn
 datasets
+joblib
 
 # to install the packages, run:
 # pip install -r requirements.txt --break-system-packages

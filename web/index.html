@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MedQA classifies medical research questions into yes, no, or maybe decisions." />
+    <title>MedQA — Ask better medical questions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="wordmark" href="#top" aria-label="MedQA home"><span class="mark">+</span>medqa</a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+          <a href="#how-it-works">How it works</a>
+          <a href="#dataset">Dataset</a>
+          <a href="#method">Method</a>
+          <a href="#faq">FAQ</a>
+          <a class="nav-cta" href="#try">Try a question <span aria-hidden="true">↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section id="top" class="hero section-pad">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Medical research, made clearer</p>
+            <h1>Ask better<br />medical questions.</h1>
+            <p class="hero-lede">A focused classifier for turning PubMedQA questions into transparent yes, no, or maybe decisions.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#try">Try a question <span aria-hidden="true">↗</span></a>
+              <a class="button button-secondary" href="#how-it-works">See how it works</a>
+            </div>
+            <div class="metrics" aria-label="Project facts">
+              <div><strong>1,000+</strong><span>PubMedQA questions</span></div>
+              <div><strong>3</strong><span>Decision classes</span></div>
+              <div><strong>Open</strong><span>Academic prototype</span></div>
+            </div>
+          </div>
+          <div class="browser-frame" aria-label="MedQA product preview">
+            <div class="browser-bar"><span class="dot red"></span><span class="dot amber"></span><span class="dot green"></span><span class="address">medqa.local</span></div>
+            <div class="product-preview">
+              <div class="preview-top"><span class="wordmark small"><span class="mark">+</span>medqa</span><span class="status-pill"><i></i>Model ready</span></div>
+              <p class="preview-kicker">Decision support prototype</p>
+              <h2>What would you like to explore?</h2>
+              <div class="preview-question">Can tailored interventions increase mammography use among HMO women?</div>
+              <div class="preview-result"><span class="result-icon">✓</span><div><strong>Predicted decision: <em>yes</em></strong><span>Confidence score <b>0.87</b></span></div><div class="confidence"><i></i></div></div>
+              <p class="preview-note">For educational use only. Review the evidence before making decisions.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="logo-cloud section-pad-sm" aria-label="Project principles">
+        <div class="container logo-row"><span>Built for clarity</span><span>Research-led</span><span>Transparent by design</span><span>Human-reviewed</span><span>Educational</span><span>Open workflow</span></div>
+      </section>
+
+      <section id="how-it-works" class="section-pad surface-section">
+        <div class="container">
+          <div class="section-intro"><p class="eyebrow">A simpler starting point</p><h2>From question to<br /><span>clearer direction.</span></h2><p>MedQA demonstrates how a small, explainable machine-learning pipeline can support early research triage—without pretending to replace clinical judgment.</p></div>
+          <div class="feature-list">
+            <article class="feature-row"><div class="feature-visual visual-blue"><span class="feature-number">01</span><div class="query-card"><span>Question</span><strong>Can treatment improve outcomes?</strong></div></div><div class="feature-copy"><p class="eyebrow">Start with the question</p><h3>Keep the first step focused.</h3><p>Enter a medical research question in plain language. The interface keeps the task approachable and the input visible.</p></div></article>
+            <article class="feature-row reverse"><div class="feature-visual visual-soft"><span class="feature-number">02</span><div class="token-line"><i></i><i></i><i></i><i></i><i></i></div><div class="token-line short"><i></i><i></i><i></i></div></div><div class="feature-copy"><p class="eyebrow">Translate text into signals</p><h3>Make the method understandable.</h3><p>TF-IDF turns the question into measurable language features before the MLP classifier evaluates learned patterns.</p></div></article>
+            <article class="feature-row"><div class="feature-visual visual-dark"><span class="feature-number">03</span><div class="decision-card"><span>Predicted decision</span><strong>yes</strong><small>Confidence 0.87</small></div></div><div class="feature-copy"><p class="eyebrow">Read the outcome</p><h3>See a decision, not a black box.</h3><p>Results are grouped into yes, no, or maybe and paired with a confidence cue so uncertainty stays visible.</p></div></article>
+          </div>
+        </div>
+      </section>
+
+      <section id="method" class="section-pad process-section">
+        <div class="container"><div class="section-heading"><p class="eyebrow">The process</p><h2>Small steps. Clear signals.</h2></div><div class="process-grid"><article><span>01</span><h3>Ask</h3><p>Write one focused medical research question.</p></article><article><span>02</span><h3>Classify</h3><p>MLP learns patterns from PubMedQA examples.</p></article><article><span>03</span><h3>Review</h3><p>Use the result as a starting point for deeper reading.</p></article></div></div>
+      </section>
+
+      <section id="dataset" class="stats-section section-pad-sm"><div class="container stats-grid"><div><strong>1,000+</strong><span>Labeled questions</span></div><div><strong>3</strong><span>Decision classes</span></div><div><strong>TF-IDF</strong><span>Text representation</span></div><div><strong>MLP</strong><span>Backpropagation model</span></div></div></section>
+
+      <section id="try" class="section-pad try-section">
+        <div class="container try-grid"><div class="try-copy"><p class="eyebrow">Try the prototype</p><h2>Put a question<br /><span>in context.</span></h2><p>This demo uses the same simple interaction as the application. It is designed to make the workflow easy to understand.</p></div><form class="question-form" id="question-form"><label for="question">Your medical research question</label><textarea id="question" name="question" rows="4" required>Can tailored interventions increase mammography use among HMO women?</textarea><div class="form-footer"><span class="form-hint">No personal health information, please.</span><button class="button button-primary" type="submit">Classify question <span aria-hidden="true">↗</span></button></div><div class="answer-card" id="answer-card" aria-live="polite" hidden><div class="answer-heading"><span class="result-icon">✓</span><div><span>Predicted decision</span><strong id="answer-label">yes</strong></div></div><div class="answer-bar"><span id="answer-confidence">87% confidence</span><i><b id="confidence-fill"></b></i></div><p id="answer-note">This is an educational prototype result, not medical advice.</p></div></form></div>
+      </section>
+
+      <section id="faq" class="section-pad faq-section"><div class="container faq-grid"><div class="section-heading"><p class="eyebrow">Questions, answered</p><h2>Good to know.</h2><p>Start with the practical details of what this prototype does and where it stops.</p></div><div class="faq-list">
+        <details open><summary>What does MedQA predict?<span>+</span></summary><p>It classifies a medical research question into yes, no, or maybe based on patterns learned from PubMedQA examples.</p></details>
+        <details><summary>Is this a diagnostic tool?<span>+</span></summary><p>No. It is an academic machine-learning prototype and must not be used for diagnosis or treatment decisions.</p></details>
+        <details><summary>What is the model trained on?<span>+</span></summary><p>The project uses labeled PubMedQA questions and a TF-IDF plus Multilayer Perceptron pipeline.</p></details>
+        <details><summary>What does confidence mean?<span>+</span></summary><p>Confidence is the model’s relative score for its selected class. It is not a measure of medical certainty.</p></details>
+        <details><summary>Can I use patient information?<span>+</span></summary><p>No. Do not enter personal, private, or identifiable health information into this prototype.</p></details>
+        <details><summary>Where can I learn more?<span>+</span></summary><p>Read the project README for setup, training, evaluation details, and known limitations.</p></details>
+      </div></div></section>
+
+      <section class="closing"><div class="container closing-inner"><div><p class="eyebrow">Start with one question</p><h2>Make the next paper easier to read.</h2></div><div class="hero-actions"><a class="button button-light" href="#try">Try the prototype <span aria-hidden="true">↗</span></a><a class="button button-outline-light" href="#how-it-works">How it works</a></div></div></section>
+    </main>
+
+    <footer class="site-footer"><div class="container footer-grid"><div><a class="wordmark inverse" href="#top"><span class="mark">+</span>medqa</a><p>A simple academic prototype for medical question classification.</p><span class="footer-note">Not medical advice.</span><span class="footer-author">Created by <strong>Nithveen Kavi P</strong></span></div><div><h3>Explore</h3><a href="#how-it-works">How it works</a><a href="#dataset">Dataset</a><a href="#method">Method</a></div><div><h3>Project</h3><a href="#try">Try a question</a><a href="#faq">FAQ</a><a href="https://github.com/erebekavi/MedQA_MLP_BP" target="_blank" rel="noreferrer">Documentation ↗</a></div><div><h3>Connect</h3><a href="https://github.com/erebekavi" target="_blank" rel="noreferrer">GitHub ↗</a><a href="mailto:nithveen.offical@gmail.com">nithveen.offical@gmail.com ↗</a></div></div><div class="container footer-bottom"><span>© 2026 MedQA · Nithveen Kavi P</span><span>Built for learning and research</span></div></footer>
+    <script src="app.js"></script>
+  </body>
+</html>
